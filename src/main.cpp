@@ -1,6 +1,30 @@
 #include "Plugin.h"
 #include "Data_Source.h"
 
+void (*Create_Typed_Entity)(std::string Name, std::string Type, std::string ID, bool Immutable);
+std::string (*Entity_Type)(std::string Name);
+std::string (*Entity_ID)(std::string Name);
+void (*Create_Section)(std::string Name, int Columns, int Rows);
+void (*Delete_Section)(std::string Name);
+void (*Set_Tile)(std::string Section, int X, int Y, std::string Entity_Name);
+void (*Clear_Tile)(std::string Section, int X, int Y);
+std::string (*Get_Tile)(std::string Section, int X, int Y, std::string Field);
+void (*Connect_Sections)(std::string Name, std::string Direction, std::string Neighbor);
+void (*Disconnect_Section)(std::string Name, std::string Direction);
+std::string (*Get_Neighbor)(std::string Name, std::string Direction);
+void (*Use_Section)(std::string Name);
+void (*Set_Section_Position)(std::string Name, float X, float Y, float Z);
+void (*Set_Tile_Size)(std::string Name, float X, float Y, float Z);
+void (*Set_Section_Orientation)(std::string Name, std::string Orientation);
+std::string (*Get_Section)(std::string Name, std::string Field);
+void (*Save_Section)(std::string Name);
+void (*Load_Section)(std::string Name);
+void (*Set_Door_Destination)(std::string Name, std::string Section, float X, float Y, float Z);
+std::string (*Get_Door_Destination)(std::string Name);
+
+std::string (*Export_Level)();
+void (*Import_Level)(std::string Data);
+
 Plugin Module;
 bool Module_Debug = false;
 
@@ -56,6 +80,8 @@ void Assign(std::string Name, T &Function)
 extern "C" void Init(std::string Name)
 {
     Module.Load(Name);
+    Assign("Export_Level", Export_Level);
+    Assign("Import_Level", Import_Level);
     Assign("Debug", Debug);
     Assign("Set_Paths", Set_Paths);
     Assign("Create", Create);
@@ -98,6 +124,26 @@ extern "C" void Init(std::string Name)
     Assign("Set_Time_Scale", Set_Time_Scale);
     Assign("Emit_Event", Emit_Event);
     Assign("Clear_Events", Clear_Events);
+    Assign("Create_Typed_Entity", Create_Typed_Entity);
+    Assign("Entity_Type", Entity_Type);
+    Assign("Entity_ID", Entity_ID);
+    Assign("Create_Section", Create_Section);
+    Assign("Delete_Section", Delete_Section);
+    Assign("Set_Tile", Set_Tile);
+    Assign("Clear_Tile", Clear_Tile);
+    Assign("Get_Tile", Get_Tile);
+    Assign("Connect_Sections", Connect_Sections);
+    Assign("Disconnect_Section", Disconnect_Section);
+    Assign("Get_Neighbor", Get_Neighbor);
+    Assign("Use_Section", Use_Section);
+    Assign("Set_Section_Position", Set_Section_Position);
+    Assign("Set_Tile_Size", Set_Tile_Size);
+    Assign("Set_Section_Orientation", Set_Section_Orientation);
+    Assign("Get_Section", Get_Section);
+    Assign("Save_Section", Save_Section);
+    Assign("Load_Section", Load_Section);
+    Assign("Set_Door_Destination", Set_Door_Destination);
+    Assign("Get_Door_Destination", Get_Door_Destination);
 }
 
 extern "C" void Interpreter(Data_Source *Data)
@@ -105,11 +151,201 @@ extern "C" void Interpreter(Data_Source *Data)
     std::string Command;
     *Data >> Command;
 
-    if(Command == "Init")
+    if(Command == "Export_Level")
+    {
+        if(!Export_Level) throw std::runtime_error("World plugin does not support Export_Level");
+        Data->Return_Value(Export_Level());
+    }
+    else if(Command == "Import_Level")
+    {
+        std::string Snapshot;
+        *Data >> Snapshot;
+        if(!Import_Level) throw std::runtime_error("World plugin does not support Import_Level");
+        Import_Level(Snapshot);
+    }
+    else if(Command == "Init")
     {
         std::string Name;
         *Data >> Name;
         Init(Name);
+    }
+    else if(Command == "Create_Typed_Entity")
+    {
+        std::string Name;
+        std::string Type;
+        std::string ID;
+        bool Immutable;
+        *Data >> Name;
+        *Data >> Type;
+        *Data >> ID;
+        *Data >> Immutable;
+        Create_Typed_Entity(Name, Type, ID, Immutable);
+    }
+    else if(Command == "Entity_Type")
+    {
+        std::string Name;
+        *Data >> Name;
+        Data->Return_Value(Entity_Type(Name));
+    }
+    else if(Command == "Entity_ID")
+    {
+        std::string Name;
+        *Data >> Name;
+        Data->Return_Value(Entity_ID(Name));
+    }
+    else if(Command == "Create_Section")
+    {
+        std::string Name;
+        int Columns;
+        int Rows;
+        *Data >> Name;
+        *Data >> Columns;
+        *Data >> Rows;
+        Create_Section(Name, Columns, Rows);
+    }
+    else if(Command == "Delete_Section")
+    {
+        std::string Name;
+        *Data >> Name;
+        Delete_Section(Name);
+    }
+    else if(Command == "Set_Tile")
+    {
+        std::string Section;
+        int X;
+        int Y;
+        std::string Entity_Name;
+        *Data >> Section;
+        *Data >> X;
+        *Data >> Y;
+        *Data >> Entity_Name;
+        Set_Tile(Section, X, Y, Entity_Name);
+    }
+    else if(Command == "Clear_Tile")
+    {
+        std::string Section;
+        int X;
+        int Y;
+        *Data >> Section;
+        *Data >> X;
+        *Data >> Y;
+        Clear_Tile(Section, X, Y);
+    }
+    else if(Command == "Get_Tile")
+    {
+        std::string Section;
+        int X;
+        int Y;
+        std::string Field;
+        *Data >> Section;
+        *Data >> X;
+        *Data >> Y;
+        *Data >> Field;
+        Data->Return_Value(Get_Tile(Section, X, Y, Field));
+    }
+    else if(Command == "Connect_Sections")
+    {
+        std::string Name;
+        std::string Direction;
+        std::string Neighbor;
+        *Data >> Name;
+        *Data >> Direction;
+        *Data >> Neighbor;
+        Connect_Sections(Name, Direction, Neighbor);
+    }
+    else if(Command == "Disconnect_Section")
+    {
+        std::string Name;
+        std::string Direction;
+        *Data >> Name;
+        *Data >> Direction;
+        Disconnect_Section(Name, Direction);
+    }
+    else if(Command == "Get_Neighbor")
+    {
+        std::string Name;
+        std::string Direction;
+        *Data >> Name;
+        *Data >> Direction;
+        Data->Return_Value(Get_Neighbor(Name, Direction));
+    }
+    else if(Command == "Use_Section")
+    {
+        std::string Name;
+        *Data >> Name;
+        Use_Section(Name);
+    }
+    else if(Command == "Set_Section_Position")
+    {
+        std::string Name;
+        float X;
+        float Y;
+        float Z;
+        *Data >> Name;
+        *Data >> X;
+        *Data >> Y;
+        *Data >> Z;
+        Set_Section_Position(Name, X, Y, Z);
+    }
+    else if(Command == "Set_Tile_Size")
+    {
+        std::string Name;
+        float X;
+        float Y;
+        float Z;
+        *Data >> Name;
+        *Data >> X;
+        *Data >> Y;
+        *Data >> Z;
+        Set_Tile_Size(Name, X, Y, Z);
+    }
+    else if(Command == "Set_Section_Orientation")
+    {
+        std::string Name;
+        std::string Orientation;
+        *Data >> Name;
+        *Data >> Orientation;
+        Set_Section_Orientation(Name, Orientation);
+    }
+    else if(Command == "Get_Section")
+    {
+        std::string Name;
+        std::string Field;
+        *Data >> Name;
+        *Data >> Field;
+        Data->Return_Value(Get_Section(Name, Field));
+    }
+    else if(Command == "Save_Section")
+    {
+        std::string Name;
+        *Data >> Name;
+        Save_Section(Name);
+    }
+    else if(Command == "Load_Section")
+    {
+        std::string Name;
+        *Data >> Name;
+        Load_Section(Name);
+    }
+    else if(Command == "Set_Door_Destination")
+    {
+        std::string Name;
+        std::string Section;
+        float X;
+        float Y;
+        float Z;
+        *Data >> Name;
+        *Data >> Section;
+        *Data >> X;
+        *Data >> Y;
+        *Data >> Z;
+        Set_Door_Destination(Name, Section, X, Y, Z);
+    }
+    else if(Command == "Get_Door_Destination")
+    {
+        std::string Name;
+        *Data >> Name;
+        Data->Return_Value(Get_Door_Destination(Name));
     }
     else if(Command == "Debug")
     {
@@ -405,4 +641,9 @@ extern "C" void Interpreter(Data_Source *Data)
     {
         if(Module_Debug) std::cout << "\tError: " << Command << " not found in World Dictionary" << std::endl;
     }
+}
+
+extern "C" void Shutdown()
+{
+    Module.Unload();
 }
