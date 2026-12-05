@@ -1,5 +1,6 @@
 #pragma once
 #include "Tile_Map_Section.h"
+#include "World_Cast_API.h"
 
 // Native integration hooks supplied by Appeal_Standard_World. Resolve these
 // exports from the plugin DLL, or link to a compatible World implementation.

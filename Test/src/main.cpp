@@ -321,3 +321,171 @@ extern "C" std::string Get_Door_Destination(std::string Name)
 
 extern "C" std::string Export_Level() { std::cout << "Export_Level" << std::endl; return ""; }
 extern "C" void Import_Level(std::string Data) { std::cout << "Import_Level" << std::endl; }
+
+// Cast, player and persistent user diagnostic exports.
+extern "C" void Create_Actor(std::string Name)
+{
+    std::cout << "Create_Actor" << std::endl;
+}
+extern "C" void Set_Actor_Mechanics(std::string Name, std::string Set, bool Enabled)
+{
+    std::cout << "Set_Actor_Mechanics" << std::endl;
+}
+extern "C" std::string Get_Actor_Mechanics(std::string Name, std::string Set)
+{
+    std::cout << "Get_Actor_Mechanics" << std::endl;
+    return "";
+}
+extern "C" void Set_Actor_Sprite(std::string Name, std::string Role, std::string Asset)
+{
+    std::cout << "Set_Actor_Sprite" << std::endl;
+}
+extern "C" std::string Get_Actor_Sprite(std::string Name, std::string Role)
+{
+    std::cout << "Get_Actor_Sprite" << std::endl;
+    return "";
+}
+extern "C" void Set_Actor_Model(std::string Name, std::string Asset)
+{
+    std::cout << "Set_Actor_Model" << std::endl;
+}
+extern "C" std::string Get_Actor_Model(std::string Name)
+{
+    std::cout << "Get_Actor_Model" << std::endl;
+    return "";
+}
+extern "C" void Create_Character(std::string Name, std::string Actor_Name)
+{
+    std::cout << "Create_Character" << std::endl;
+}
+extern "C" void Delete_Character(std::string Name)
+{
+    std::cout << "Delete_Character" << std::endl;
+}
+extern "C" void Set_Character_Actor(std::string Name, std::string Actor_Name)
+{
+    std::cout << "Set_Character_Actor" << std::endl;
+}
+extern "C" std::string Get_Character_Actor(std::string Name)
+{
+    std::cout << "Get_Character_Actor" << std::endl;
+    return "";
+}
+extern "C" void Set_Character_Stat(std::string Name, std::string Stat, double Value)
+{
+    std::cout << "Set_Character_Stat" << std::endl;
+}
+extern "C" std::string Get_Character_Stat(std::string Name, std::string Stat)
+{
+    std::cout << "Get_Character_Stat" << std::endl;
+    return "";
+}
+extern "C" std::string Get_Character_Control(std::string Name)
+{
+    std::cout << "Get_Character_Control" << std::endl;
+    return "";
+}
+extern "C" void Set_Character_Control(std::string Name, std::string Mode)
+{
+    std::cout << "Set_Character_Control" << std::endl;
+}
+extern "C" void Set_AI_State(std::string Name, std::string State)
+{
+    std::cout << "Set_AI_State" << std::endl;
+}
+extern "C" std::string Get_AI_State(std::string Name)
+{
+    std::cout << "Get_AI_State" << std::endl;
+    return "";
+}
+extern "C" void Add_AI_Transition(std::string Name, std::string From, std::string Event, std::string To)
+{
+    std::cout << "Add_AI_Transition" << std::endl;
+}
+extern "C" std::string Send_AI_Event(std::string Name, std::string Event)
+{
+    std::cout << "Send_AI_Event" << std::endl;
+    return "";
+}
+extern "C" void Begin_Cutscene(std::string Name, std::string Sequence)
+{
+    std::cout << "Begin_Cutscene" << std::endl;
+}
+extern "C" void End_Cutscene(std::string Name)
+{
+    std::cout << "End_Cutscene" << std::endl;
+}
+extern "C" std::string Get_Character_Sequence(std::string Name)
+{
+    std::cout << "Get_Character_Sequence" << std::endl;
+    return "";
+}
+extern "C" void Update_Characters(double Delta)
+{
+    std::cout << "Update_Characters" << std::endl;
+}
+extern "C" void Set_User_Path(std::string Path)
+{
+    std::cout << "Set_User_Path" << std::endl;
+}
+extern "C" void Create_User(std::string ID, std::string Name)
+{
+    std::cout << "Create_User" << std::endl;
+}
+extern "C" void Load_User(std::string ID)
+{
+    std::cout << "Load_User" << std::endl;
+}
+extern "C" void Save_User(std::string ID)
+{
+    std::cout << "Save_User" << std::endl;
+}
+extern "C" void Set_User_Setting(std::string ID, std::string Key, std::string Value)
+{
+    std::cout << "Set_User_Setting" << std::endl;
+}
+extern "C" std::string Get_User_Setting(std::string ID, std::string Key)
+{
+    std::cout << "Get_User_Setting" << std::endl;
+    return "";
+}
+extern "C" void Set_User_Name(std::string ID, std::string Name)
+{
+    std::cout << "Set_User_Name" << std::endl;
+}
+extern "C" std::string Get_User_Name(std::string ID)
+{
+    std::cout << "Get_User_Name" << std::endl;
+    return "";
+}
+extern "C" void Create_Player(std::string Name, std::string User_ID)
+{
+    std::cout << "Create_Player" << std::endl;
+}
+extern "C" void Delete_Player(std::string Name)
+{
+    std::cout << "Delete_Player" << std::endl;
+}
+extern "C" void Set_Player_User(std::string Name, std::string User_ID)
+{
+    std::cout << "Set_Player_User" << std::endl;
+}
+extern "C" std::string Get_Player_User(std::string Name)
+{
+    std::cout << "Get_Player_User" << std::endl;
+    return "";
+}
+extern "C" void Possess_Character(std::string Name, std::string Character_Name)
+{
+    std::cout << "Possess_Character" << std::endl;
+}
+extern "C" std::string Get_Player_Character(std::string Name)
+{
+    std::cout << "Get_Player_Character" << std::endl;
+    return "";
+}
+extern "C" std::string Get_Character_Player(std::string Name)
+{
+    std::cout << "Get_Character_Player" << std::endl;
+    return "";
+}

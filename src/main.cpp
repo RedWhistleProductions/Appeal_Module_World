@@ -25,6 +25,45 @@ std::string (*Get_Door_Destination)(std::string Name);
 std::string (*Export_Level)();
 void (*Import_Level)(std::string Data);
 
+void (*Create_Actor)(std::string Name) = nullptr;
+void (*Set_Actor_Mechanics)(std::string Name, std::string Set, bool Enabled) = nullptr;
+std::string (*Get_Actor_Mechanics)(std::string Name, std::string Set) = nullptr;
+void (*Set_Actor_Sprite)(std::string Name, std::string Role, std::string Asset) = nullptr;
+std::string (*Get_Actor_Sprite)(std::string Name, std::string Role) = nullptr;
+void (*Set_Actor_Model)(std::string Name, std::string Asset) = nullptr;
+std::string (*Get_Actor_Model)(std::string Name) = nullptr;
+void (*Create_Character)(std::string Name, std::string Actor_Name) = nullptr;
+void (*Delete_Character)(std::string Name) = nullptr;
+void (*Set_Character_Actor)(std::string Name, std::string Actor_Name) = nullptr;
+std::string (*Get_Character_Actor)(std::string Name) = nullptr;
+void (*Set_Character_Stat)(std::string Name, std::string Stat, double Value) = nullptr;
+std::string (*Get_Character_Stat)(std::string Name, std::string Stat) = nullptr;
+std::string (*Get_Character_Control)(std::string Name) = nullptr;
+void (*Set_Character_Control)(std::string Name, std::string Mode) = nullptr;
+void (*Set_AI_State)(std::string Name, std::string State) = nullptr;
+std::string (*Get_AI_State)(std::string Name) = nullptr;
+void (*Add_AI_Transition)(std::string Name, std::string From, std::string Event, std::string To) = nullptr;
+std::string (*Send_AI_Event)(std::string Name, std::string Event) = nullptr;
+void (*Begin_Cutscene)(std::string Name, std::string Sequence) = nullptr;
+void (*End_Cutscene)(std::string Name) = nullptr;
+std::string (*Get_Character_Sequence)(std::string Name) = nullptr;
+void (*Update_Characters)(double Delta) = nullptr;
+void (*Set_User_Path)(std::string Path) = nullptr;
+void (*Create_User)(std::string ID, std::string Name) = nullptr;
+void (*Load_User)(std::string ID) = nullptr;
+void (*Save_User)(std::string ID) = nullptr;
+void (*Set_User_Setting)(std::string ID, std::string Key, std::string Value) = nullptr;
+std::string (*Get_User_Setting)(std::string ID, std::string Key) = nullptr;
+void (*Set_User_Name)(std::string ID, std::string Name) = nullptr;
+std::string (*Get_User_Name)(std::string ID) = nullptr;
+void (*Create_Player)(std::string Name, std::string User_ID) = nullptr;
+void (*Delete_Player)(std::string Name) = nullptr;
+void (*Set_Player_User)(std::string Name, std::string User_ID) = nullptr;
+std::string (*Get_Player_User)(std::string Name) = nullptr;
+void (*Possess_Character)(std::string Name, std::string Character_Name) = nullptr;
+std::string (*Get_Player_Character)(std::string Name) = nullptr;
+std::string (*Get_Character_Player)(std::string Name) = nullptr;
+
 Plugin Module;
 bool Module_Debug = false;
 
@@ -80,6 +119,44 @@ void Assign(std::string Name, T &Function)
 extern "C" void Init(std::string Name)
 {
     Module.Load(Name);
+    Assign("Create_Actor", Create_Actor);
+    Assign("Set_Actor_Mechanics", Set_Actor_Mechanics);
+    Assign("Get_Actor_Mechanics", Get_Actor_Mechanics);
+    Assign("Set_Actor_Sprite", Set_Actor_Sprite);
+    Assign("Get_Actor_Sprite", Get_Actor_Sprite);
+    Assign("Set_Actor_Model", Set_Actor_Model);
+    Assign("Get_Actor_Model", Get_Actor_Model);
+    Assign("Create_Character", Create_Character);
+    Assign("Delete_Character", Delete_Character);
+    Assign("Set_Character_Actor", Set_Character_Actor);
+    Assign("Get_Character_Actor", Get_Character_Actor);
+    Assign("Set_Character_Stat", Set_Character_Stat);
+    Assign("Get_Character_Stat", Get_Character_Stat);
+    Assign("Get_Character_Control", Get_Character_Control);
+    Assign("Set_Character_Control", Set_Character_Control);
+    Assign("Set_AI_State", Set_AI_State);
+    Assign("Get_AI_State", Get_AI_State);
+    Assign("Add_AI_Transition", Add_AI_Transition);
+    Assign("Send_AI_Event", Send_AI_Event);
+    Assign("Begin_Cutscene", Begin_Cutscene);
+    Assign("End_Cutscene", End_Cutscene);
+    Assign("Get_Character_Sequence", Get_Character_Sequence);
+    Assign("Update_Characters", Update_Characters);
+    Assign("Set_User_Path", Set_User_Path);
+    Assign("Create_User", Create_User);
+    Assign("Load_User", Load_User);
+    Assign("Save_User", Save_User);
+    Assign("Set_User_Setting", Set_User_Setting);
+    Assign("Get_User_Setting", Get_User_Setting);
+    Assign("Set_User_Name", Set_User_Name);
+    Assign("Get_User_Name", Get_User_Name);
+    Assign("Create_Player", Create_Player);
+    Assign("Delete_Player", Delete_Player);
+    Assign("Set_Player_User", Set_Player_User);
+    Assign("Get_Player_User", Get_Player_User);
+    Assign("Possess_Character", Possess_Character);
+    Assign("Get_Player_Character", Get_Player_Character);
+    Assign("Get_Character_Player", Get_Character_Player);
     Assign("Export_Level", Export_Level);
     Assign("Import_Level", Import_Level);
     Assign("Debug", Debug);
@@ -162,6 +239,326 @@ extern "C" void Interpreter(Data_Source *Data)
         *Data >> Snapshot;
         if(!Import_Level) throw std::runtime_error("World plugin does not support Import_Level");
         Import_Level(Snapshot);
+    }
+    else if(Command == "Create_Actor")
+    {
+        std::string Name;
+        *Data >> Name;
+        if(!Create_Actor) throw std::runtime_error("World plugin does not support Create_Actor");
+        Create_Actor(Name);
+    }
+    else if(Command == "Set_Actor_Mechanics")
+    {
+        std::string Name;
+        *Data >> Name;
+        std::string Set;
+        *Data >> Set;
+        bool Enabled;
+        *Data >> Enabled;
+        if(!Set_Actor_Mechanics) throw std::runtime_error("World plugin does not support Set_Actor_Mechanics");
+        Set_Actor_Mechanics(Name, Set, Enabled);
+    }
+    else if(Command == "Get_Actor_Mechanics")
+    {
+        std::string Name;
+        *Data >> Name;
+        std::string Set;
+        *Data >> Set;
+        if(!Get_Actor_Mechanics) throw std::runtime_error("World plugin does not support Get_Actor_Mechanics");
+        Data->Return_Value(Get_Actor_Mechanics(Name, Set));
+    }
+    else if(Command == "Set_Actor_Sprite")
+    {
+        std::string Name;
+        *Data >> Name;
+        std::string Role;
+        *Data >> Role;
+        std::string Asset;
+        *Data >> Asset;
+        if(!Set_Actor_Sprite) throw std::runtime_error("World plugin does not support Set_Actor_Sprite");
+        Set_Actor_Sprite(Name, Role, Asset);
+    }
+    else if(Command == "Get_Actor_Sprite")
+    {
+        std::string Name;
+        *Data >> Name;
+        std::string Role;
+        *Data >> Role;
+        if(!Get_Actor_Sprite) throw std::runtime_error("World plugin does not support Get_Actor_Sprite");
+        Data->Return_Value(Get_Actor_Sprite(Name, Role));
+    }
+    else if(Command == "Set_Actor_Model")
+    {
+        std::string Name;
+        *Data >> Name;
+        std::string Asset;
+        *Data >> Asset;
+        if(!Set_Actor_Model) throw std::runtime_error("World plugin does not support Set_Actor_Model");
+        Set_Actor_Model(Name, Asset);
+    }
+    else if(Command == "Get_Actor_Model")
+    {
+        std::string Name;
+        *Data >> Name;
+        if(!Get_Actor_Model) throw std::runtime_error("World plugin does not support Get_Actor_Model");
+        Data->Return_Value(Get_Actor_Model(Name));
+    }
+    else if(Command == "Create_Character")
+    {
+        std::string Name;
+        *Data >> Name;
+        std::string Actor_Name;
+        *Data >> Actor_Name;
+        if(!Create_Character) throw std::runtime_error("World plugin does not support Create_Character");
+        Create_Character(Name, Actor_Name);
+    }
+    else if(Command == "Delete_Character")
+    {
+        std::string Name;
+        *Data >> Name;
+        if(!Delete_Character) throw std::runtime_error("World plugin does not support Delete_Character");
+        Delete_Character(Name);
+    }
+    else if(Command == "Set_Character_Actor")
+    {
+        std::string Name;
+        *Data >> Name;
+        std::string Actor_Name;
+        *Data >> Actor_Name;
+        if(!Set_Character_Actor) throw std::runtime_error("World plugin does not support Set_Character_Actor");
+        Set_Character_Actor(Name, Actor_Name);
+    }
+    else if(Command == "Get_Character_Actor")
+    {
+        std::string Name;
+        *Data >> Name;
+        if(!Get_Character_Actor) throw std::runtime_error("World plugin does not support Get_Character_Actor");
+        Data->Return_Value(Get_Character_Actor(Name));
+    }
+    else if(Command == "Set_Character_Stat")
+    {
+        std::string Name;
+        *Data >> Name;
+        std::string Stat;
+        *Data >> Stat;
+        double Value;
+        *Data >> Value;
+        if(!Set_Character_Stat) throw std::runtime_error("World plugin does not support Set_Character_Stat");
+        Set_Character_Stat(Name, Stat, Value);
+    }
+    else if(Command == "Get_Character_Stat")
+    {
+        std::string Name;
+        *Data >> Name;
+        std::string Stat;
+        *Data >> Stat;
+        if(!Get_Character_Stat) throw std::runtime_error("World plugin does not support Get_Character_Stat");
+        Data->Return_Value(Get_Character_Stat(Name, Stat));
+    }
+    else if(Command == "Get_Character_Control")
+    {
+        std::string Name;
+        *Data >> Name;
+        if(!Get_Character_Control) throw std::runtime_error("World plugin does not support Get_Character_Control");
+        Data->Return_Value(Get_Character_Control(Name));
+    }
+    else if(Command == "Set_Character_Control")
+    {
+        std::string Name;
+        *Data >> Name;
+        std::string Mode;
+        *Data >> Mode;
+        if(!Set_Character_Control) throw std::runtime_error("World plugin does not support Set_Character_Control");
+        Set_Character_Control(Name, Mode);
+    }
+    else if(Command == "Set_AI_State")
+    {
+        std::string Name;
+        *Data >> Name;
+        std::string State;
+        *Data >> State;
+        if(!Set_AI_State) throw std::runtime_error("World plugin does not support Set_AI_State");
+        Set_AI_State(Name, State);
+    }
+    else if(Command == "Get_AI_State")
+    {
+        std::string Name;
+        *Data >> Name;
+        if(!Get_AI_State) throw std::runtime_error("World plugin does not support Get_AI_State");
+        Data->Return_Value(Get_AI_State(Name));
+    }
+    else if(Command == "Add_AI_Transition")
+    {
+        std::string Name;
+        *Data >> Name;
+        std::string From;
+        *Data >> From;
+        std::string Event;
+        *Data >> Event;
+        std::string To;
+        *Data >> To;
+        if(!Add_AI_Transition) throw std::runtime_error("World plugin does not support Add_AI_Transition");
+        Add_AI_Transition(Name, From, Event, To);
+    }
+    else if(Command == "Send_AI_Event")
+    {
+        std::string Name;
+        *Data >> Name;
+        std::string Event;
+        *Data >> Event;
+        if(!Send_AI_Event) throw std::runtime_error("World plugin does not support Send_AI_Event");
+        Data->Return_Value(Send_AI_Event(Name, Event));
+    }
+    else if(Command == "Begin_Cutscene")
+    {
+        std::string Name;
+        *Data >> Name;
+        std::string Sequence;
+        *Data >> Sequence;
+        if(!Begin_Cutscene) throw std::runtime_error("World plugin does not support Begin_Cutscene");
+        Begin_Cutscene(Name, Sequence);
+    }
+    else if(Command == "End_Cutscene")
+    {
+        std::string Name;
+        *Data >> Name;
+        if(!End_Cutscene) throw std::runtime_error("World plugin does not support End_Cutscene");
+        End_Cutscene(Name);
+    }
+    else if(Command == "Get_Character_Sequence")
+    {
+        std::string Name;
+        *Data >> Name;
+        if(!Get_Character_Sequence) throw std::runtime_error("World plugin does not support Get_Character_Sequence");
+        Data->Return_Value(Get_Character_Sequence(Name));
+    }
+    else if(Command == "Update_Characters")
+    {
+        double Delta;
+        *Data >> Delta;
+        if(!Update_Characters) throw std::runtime_error("World plugin does not support Update_Characters");
+        Update_Characters(Delta);
+    }
+    else if(Command == "Set_User_Path")
+    {
+        std::string Path;
+        *Data >> Path;
+        if(!Set_User_Path) throw std::runtime_error("World plugin does not support Set_User_Path");
+        Set_User_Path(Path);
+    }
+    else if(Command == "Create_User")
+    {
+        std::string ID;
+        *Data >> ID;
+        std::string Name;
+        *Data >> Name;
+        if(!Create_User) throw std::runtime_error("World plugin does not support Create_User");
+        Create_User(ID, Name);
+    }
+    else if(Command == "Load_User")
+    {
+        std::string ID;
+        *Data >> ID;
+        if(!Load_User) throw std::runtime_error("World plugin does not support Load_User");
+        Load_User(ID);
+    }
+    else if(Command == "Save_User")
+    {
+        std::string ID;
+        *Data >> ID;
+        if(!Save_User) throw std::runtime_error("World plugin does not support Save_User");
+        Save_User(ID);
+    }
+    else if(Command == "Set_User_Setting")
+    {
+        std::string ID;
+        *Data >> ID;
+        std::string Key;
+        *Data >> Key;
+        std::string Value;
+        *Data >> Value;
+        if(!Set_User_Setting) throw std::runtime_error("World plugin does not support Set_User_Setting");
+        Set_User_Setting(ID, Key, Value);
+    }
+    else if(Command == "Get_User_Setting")
+    {
+        std::string ID;
+        *Data >> ID;
+        std::string Key;
+        *Data >> Key;
+        if(!Get_User_Setting) throw std::runtime_error("World plugin does not support Get_User_Setting");
+        Data->Return_Value(Get_User_Setting(ID, Key));
+    }
+    else if(Command == "Set_User_Name")
+    {
+        std::string ID;
+        *Data >> ID;
+        std::string Name;
+        *Data >> Name;
+        if(!Set_User_Name) throw std::runtime_error("World plugin does not support Set_User_Name");
+        Set_User_Name(ID, Name);
+    }
+    else if(Command == "Get_User_Name")
+    {
+        std::string ID;
+        *Data >> ID;
+        if(!Get_User_Name) throw std::runtime_error("World plugin does not support Get_User_Name");
+        Data->Return_Value(Get_User_Name(ID));
+    }
+    else if(Command == "Create_Player")
+    {
+        std::string Name;
+        *Data >> Name;
+        std::string User_ID;
+        *Data >> User_ID;
+        if(!Create_Player) throw std::runtime_error("World plugin does not support Create_Player");
+        Create_Player(Name, User_ID);
+    }
+    else if(Command == "Delete_Player")
+    {
+        std::string Name;
+        *Data >> Name;
+        if(!Delete_Player) throw std::runtime_error("World plugin does not support Delete_Player");
+        Delete_Player(Name);
+    }
+    else if(Command == "Set_Player_User")
+    {
+        std::string Name;
+        *Data >> Name;
+        std::string User_ID;
+        *Data >> User_ID;
+        if(!Set_Player_User) throw std::runtime_error("World plugin does not support Set_Player_User");
+        Set_Player_User(Name, User_ID);
+    }
+    else if(Command == "Get_Player_User")
+    {
+        std::string Name;
+        *Data >> Name;
+        if(!Get_Player_User) throw std::runtime_error("World plugin does not support Get_Player_User");
+        Data->Return_Value(Get_Player_User(Name));
+    }
+    else if(Command == "Possess_Character")
+    {
+        std::string Name;
+        *Data >> Name;
+        std::string Character_Name;
+        *Data >> Character_Name;
+        if(!Possess_Character) throw std::runtime_error("World plugin does not support Possess_Character");
+        Possess_Character(Name, Character_Name);
+    }
+    else if(Command == "Get_Player_Character")
+    {
+        std::string Name;
+        *Data >> Name;
+        if(!Get_Player_Character) throw std::runtime_error("World plugin does not support Get_Player_Character");
+        Data->Return_Value(Get_Player_Character(Name));
+    }
+    else if(Command == "Get_Character_Player")
+    {
+        std::string Name;
+        *Data >> Name;
+        if(!Get_Character_Player) throw std::runtime_error("World plugin does not support Get_Character_Player");
+        Data->Return_Value(Get_Character_Player(Name));
     }
     else if(Command == "Init")
     {
